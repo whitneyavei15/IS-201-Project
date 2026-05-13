@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Whitney Avei — Résumé</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    :root {
+      --navy: #1a2744;
+      --navy-light: #243360;
+      --gold: #c9a84c;
+      --gold-light: #e5c97a;
+      --cream: #f9f6f0;
+      --cream-dark: #f0ebe0;
+      --text-dark: #1a1a1a;
+      --text-mid: #444;
+      --text-muted: #777;
+      --border: #ddd5c2;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--cream);
+      color: var(--text-dark);
+      min-height: 100vh;
+    }
+
+    nav {
+      background: var(--navy);
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--gold-light);
+      letter-spacing: 0.04em;
+    }
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul a {
+      color: #ccc;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    nav ul a:hover { color: var(--gold-light); }
+
+    .hero {
+      background: var(--navy);
+      color: white;
+      padding: 5rem 2rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 60% 40%, rgba(201,168,76,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-line { width: 48px; height: 3px; background: var(--gold); margin: 0 auto 1.5rem; }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+    }
+    .hero .tagline {
+      font-size: 1rem;
+      color: var(--gold-light);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 300;
+      margin-bottom: 1.5rem;
+    }
+    .hero .contact-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    .hero .contact-bar a {
+      color: #aab8d4;
+      text-decoration: none;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s;
+    }
+    .hero .contact-bar a:hover { color: var(--gold-light); }
+    .hero .contact-bar svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    .page-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .sidebar { display: flex; flex-direction: column; gap: 1.75rem; }
+
+    .card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.5rem;
+    }
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--cream-dark);
+    }
+
+    .skills-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .skill-item { display: flex; align-items: center; gap: 8px; font-size: 0.875rem; color: var(--text-mid); }
+    .skill-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+
+    .accomplishment-list { display: flex; flex-direction: column; gap: 0.65rem; }
+    .accomplishment-item {
+      font-size: 0.875rem;
+      color: var(--text-mid);
+      padding-left: 1rem;
+      border-left: 2px solid var(--gold);
+      line-height: 1.45;
+    }
+
+    .edu-detail { font-size: 0.875rem; color: var(--text-mid); line-height: 1.7; }
+    .edu-detail strong { color: var(--text-dark); font-weight: 500; display: block; font-size: 0.95rem; margin-bottom: 0.15rem; }
+    .edu-badge {
+      display: inline-block;
+      margin-top: 0.5rem;
+      background: var(--cream-dark);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      color: var(--navy-light);
+      font-weight: 500;
+    }
+
+    .main { display: flex; flex-direction: column; gap: 2.5rem; }
+
+    .section-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--navy);
+      white-space: nowrap;
+    }
+    .section-rule { flex: 1; height: 1px; background: var(--border); }
+
+    .profile-text { font-size: 0.95rem; color: var(--text-mid); line-height: 1.8; font-weight: 300; }
+
+    .entry { margin-bottom: 1.75rem; }
+    .entry:last-child { margin-bottom: 0; }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .entry-title { font-size: 1rem; font-weight: 500; color: var(--text-dark); }
+    .entry-org { font-size: 0.85rem; color: var(--gold); font-weight: 400; margin-top: 2px; }
+    .entry-meta { text-align: right; flex-shrink: 0; }
+    .entry-date { font-size: 0.78rem; color: var(--text-muted); letter-spacing: 0.04em; }
+    .entry-location { font-size: 0.78rem; color: var(--text-muted); margin-top: 1px; }
+
+    .entry-bullets { list-style: none; margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.45rem; }
+    .entry-bullets li {
+      font-size: 0.875rem;
+      color: var(--text-mid);
+      padding-left: 1.2rem;
+      position: relative;
+      line-height: 1.55;
+    }
+    .entry-bullets li::before { content: '—'; position: absolute; left: 0; color: var(--gold); }
+
+    .entry-divider { border: none; border-top: 1px dashed var(--border); margin: 1.75rem 0 0; }
+
+    @media (max-width: 700px) {
+      .page-wrap { grid-template-columns: 1fr; }
+      .sidebar { order: 2; }
+      .main { order: 1; }
+      nav ul { gap: 1rem; }
+    }
+
+    @media print {
+      nav { display: none; }
+      body { background: white; }
+      .page-wrap { grid-template-columns: 220px 1fr; gap: 1.5rem; padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+    <li><a href="projectfun.html">⚽ Soccer Page</a></li>
+    <li><a href="soccer-game.html">🎮 Play Game</a></li>
+  </ul>
+</nav>
+
+  <nav>
+    <span class="brand">Whitney Avei</span>
+    <ul>
+      <li><a href="#profile">Profile</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#leadership">Leadership</a></li>
+      <li><a href="#skills">Skills</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-line"></div>
+    <h1>Whitney Avei</h1>
+    <p class="tagline">Business Student &amp; Sales Professional</p>
+    <div class="contact-bar">
+      <a href="tel:3852156829">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2A19.79 19.79 0 0 1 11.61 19a19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.94-8.22A2 2 0 0 1 3.65 2.72h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 10.09a16 16 0 0 0 6 6l.92-.93a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        385-215-6829
+      </a>
+      <a href="mailto:whitneyavei15@gmail.com">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+        whitneyavei15@gmail.com
+      </a>
+      <a href="https://www.linkedin.com/in/whitneyavei" target="_blank" rel="noopener noreferrer">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        linkedin.com/in/whitneyavei
+      </a>
+    </div>
+  </header>
+
+  <div class="page-wrap">
+    <aside class="sidebar">
+
+      <div class="card" id="education">
+        <p class="card-title">Education</p>
+        <div class="edu-detail">
+          <strong>Brigham Young University</strong>
+          Marriott School of Business<br/>
+          Pre-Business<br/>
+          Provo, Utah<br/>
+          <span style="color:var(--text-muted); font-size:0.8rem;">Sep 2023 – Apr 2029</span>
+          <div>
+            <span class="edu-badge">3.75 GPA</span>
+            <span class="edu-badge" style="margin-left:6px;">Academic Scholar</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="skills">
+        <p class="card-title">Skills</p>
+        <div class="skills-list">
+          <div class="skill-item"><span class="skill-dot"></span>Relationship Building &amp; Client Engagement</div>
+          <div class="skill-item"><span class="skill-dot"></span>Strategic Goal Setting &amp; Planning</div>
+          <div class="skill-item"><span class="skill-dot"></span>Team Leadership &amp; Collaboration</div>
+          <div class="skill-item"><span class="skill-dot"></span>Public Speaking &amp; Teaching</div>
+          <div class="skill-item"><span class="skill-dot"></span>Conflict Resolution &amp; Empathy</div>
+          <div class="skill-item"><span class="skill-dot"></span>Organization &amp; Time Management</div>
+          <div class="skill-item"><span class="skill-dot"></span>Cross-Cultural Communication</div>
+          <div class="skill-item"><span class="skill-dot"></span>Microsoft Office &amp; Google Workspace</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <p class="card-title">Accomplishments</p>
+        <div class="accomplishment-list">
+          <div class="accomplishment-item">BYU Academic Scholarship Recipient</div>
+          <div class="accomplishment-item">Mission Leadership: Trainer, Sister Training Leader, Lead Sister Training Leader</div>
+          <div class="accomplishment-item">Samoan Women's U19 Soccer National Team</div>
+          <div class="accomplishment-item">Seminary Graduate</div>
+        </div>
+      </div>
+
+    </aside>
+
+    <main class="main">
+
+      <section id="profile">
+        <div class="section-header">
+          <h2>Profile</h2>
+          <div class="section-rule"></div>
+        </div>
+        <p class="profile-text">
+          Dedicated and growth-minded BYU student pursuing a degree in Business with a 3.75 GPA and extensive leadership experience through full-time missionary service. Known for setting clear goals, arranging teams effectively, and building strong relationships across diverse communities. Motivated by purpose-driven work and long-term impact, with a strong ability to plan strategically, coordinate complex responsibilities, and follow through with discipline and consistency.
+        </p>
+      </section>
+
+      <section id="experience">
+        <div class="section-header">
+          <h2>Experience</h2>
+          <div class="section-rule"></div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <div class="left">
+              <div class="entry-title">Outbound Sales Specialist</div>
+              <div class="entry-org">Banzai Inc.</div>
+            </div>
+            <div class="entry-meta">
+              <div class="entry-date">Aug 2025 – Present</div>
+              <div class="entry-location">Provo, Utah</div>
+            </div>
+          </div>
+          <ul class="entry-bullets">
+            <li>Conduct high-volume outbound outreach to educators to support workbook renewals and maintain long-term client relationships.</li>
+            <li>Qualify new leads by identifying classroom needs and aligning educators with relevant financial literacy resources.</li>
+            <li>Maintain organized records of outreach, follow-ups, and client interactions to support efficient sales coordination.</li>
+            <li>Communicate product value clearly to help educators envision long-term benefits for students.</li>
+          </ul>
+        </div>
+
+        <hr class="entry-divider" />
+
+        <div class="entry" style="margin-top: 1.75rem;">
+          <div class="entry-header">
+            <div class="left">
+              <div class="entry-title">Sales Specialist / Appointment Setter</div>
+              <div class="entry-org">Elite AI Agents</div>
+            </div>
+            <div class="entry-meta">
+              <div class="entry-date">Nov 2025 – Present</div>
+              <div class="entry-location">Remote</div>
+            </div>
+          </div>
+          <ul class="entry-bullets">
+            <li>Generate new business opportunities by conducting outbound calls to introduce AI automation solutions to companies.</li>
+            <li>Schedule discovery meetings for sales team members and ensure smooth transitions between prospecting and closing stages.</li>
+            <li>Track prospect communication and scheduling details to manage an organized and reliable sales pipeline.</li>
+            <li>Communicate future operational improvements through AI technology solutions to prospective clients.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="leadership">
+        <div class="section-header">
+          <h2>Leadership &amp; Service</h2>
+          <div class="section-rule"></div>
+        </div>
+
+        <div class="entry">
+          <div class="entry-header">
+            <div class="left">
+              <div class="entry-title">Full-Time Missionary</div>
+              <div class="entry-org">The Church of Jesus Christ of Latter-day Saints</div>
+            </div>
+            <div class="entry-meta">
+              <div class="entry-date">Jan 2024 – Jul 2025</div>
+              <div class="entry-location">Knoxville, TN</div>
+            </div>
+          </div>
+          <ul class="entry-bullets">
+            <li>Led and mentored individuals from diverse backgrounds, helping establish and achieve meaningful personal goals.</li>
+            <li>Coordinated daily schedules, community outreach, and service initiatives across multiple missionary teams.</li>
+            <li>Selected to train and lead new missionaries, strengthening collaboration and accountability across zones.</li>
+            <li>Demonstrated discipline and resilience through a structured 60+ hour workweek focused on teaching, leadership, and service.</li>
+          </ul>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+</body>
+</html>

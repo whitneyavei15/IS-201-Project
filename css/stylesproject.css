@@ -1,0 +1,487 @@
+/* ============================================
+   scratch.css — Whitney Avei | Soccer Page
+   Theme: Manchester City — Sky Blue & White
+   ============================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* STYLE 1 — Body */
+body {
+  font-family: 'Arial', sans-serif;
+  background-color: #f0f4f8;
+  color: #1a1a2e;
+  line-height: 1.7;
+}
+
+/* STYLE 2 — Nav */
+#topnav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #1c2f4a;
+  padding: 0.7rem 1.8rem;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  border-bottom: 4px solid #6cabdd;
+}
+
+#topnav a {
+  color: #6cabdd;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: bold;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+#topnav a:hover { color: #ffffff; }
+
+.nav-brand {
+  font-size: 1rem;
+  font-weight: bold;
+  color: #ffffff;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* STYLE 3 — Hero: Man City home kit stripes */
+.hero {
+  position: relative;
+  min-height: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  padding: 3rem 1.5rem;
+  background-color: #6cabdd;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255,255,255,0.08) 0px,
+      rgba(255,255,255,0.08) 36px,
+      transparent 36px,
+      transparent 72px
+    );
+}
+
+.floodlight {
+  position: absolute;
+  top: -20px;
+  width: 320px;
+  height: 600px;
+  pointer-events: none;
+  opacity: 0.15;
+}
+
+.fl-left {
+  left: -40px;
+  background: linear-gradient(155deg, #ffffff 0%, transparent 60%);
+}
+
+.fl-right {
+  right: -40px;
+  background: linear-gradient(205deg, #ffffff 0%, transparent 60%);
+}
+
+.hero-content { position: relative; z-index: 2; }
+
+.hero-tag {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #1c2f4a;
+  background-color: rgba(255,255,255,0.3);
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 20px;
+  margin-bottom: 1rem;
+  font-weight: bold;
+}
+
+/* STYLE 4 — Hero h1 */
+.hero h1 {
+  font-family: 'Impact', 'Arial Black', sans-serif;
+  font-size: clamp(3rem, 10vw, 6rem);
+  color: #ffffff;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  margin-bottom: 1rem;
+  text-shadow: 0 3px 0 rgba(28,47,74,0.5);
+}
+
+.hero-sub {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 2rem;
+  font-style: italic;
+}
+
+.anchor-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.anchor-row a {
+  color: #6cabdd;
+  background-color: #1c2f4a;
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.4rem 1rem;
+  border-radius: 3px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.anchor-row a:hover { background-color: #ffffff; color: #1c2f4a; }
+
+/* STYLE 5 — Ticker strip */
+.ticker {
+  background-color: #1c2f4a;
+  color: #6cabdd;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  align-items: center;
+  padding: 0.55rem 1rem;
+  font-size: 0.75rem;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  gap: 0.5rem;
+}
+
+.ticker-score {
+  background-color: #6cabdd;
+  color: #1c2f4a;
+  padding: 0.2rem 0.8rem;
+  border-radius: 3px;
+  font-size: 1rem;
+}
+
+.ticker-score em {
+  font-style: normal;
+  font-size: 0.6rem;
+  display: block;
+  color: #1c2f4a;
+  letter-spacing: 0.06em;
+}
+
+/* STYLE 6 — Sections */
+.section {
+  padding: 4rem 1.5rem;
+  background-color: #ffffff;
+}
+
+.section.dark {
+  background-color: #1c2f4a;
+}
+
+.section.cta {
+  background-color: #6cabdd;
+}
+
+/* STYLE 7 — Container div */
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.container.center { text-align: center; }
+
+.two-col {
+  display: flex;
+  gap: 2.5rem;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.two-col.reverse { flex-direction: row-reverse; }
+
+.text-block { flex: 1; min-width: 280px; }
+.photo-block { flex: 1; min-width: 260px; }
+
+/* Tags */
+.tag {
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #6cabdd;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.tag.light { color: #a8d4f0; }
+
+/* Headings */
+h2 {
+  font-family: 'Impact', 'Arial Black', sans-serif;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  color: #1c2f4a;
+  letter-spacing: 0.04em;
+  margin-bottom: 1rem;
+  line-height: 1.1;
+}
+
+h2.light { color: #ffffff; }
+
+p { color: #445566; font-size: 0.95rem; line-height: 1.8; }
+.light-p { color: #b8d4e8; }
+
+/* STYLE 8 — Photo card div */
+.photo-card {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 4px solid #6cabdd;
+  box-shadow: 0 6px 24px rgba(108,171,221,0.3);
+}
+
+.photo-card img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.caption {
+  background-color: #1c2f4a;
+  color: #6cabdd;
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-align: center;
+  padding: 0.5rem 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* STYLE 9 — Nested lists */
+.love-list {
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  margin-top: 1rem;
+}
+
+.love-list > li { color: #e8f4ff; font-size: 1rem; }
+
+.love-list > li strong {
+  font-family: 'Impact', 'Arial Black', sans-serif;
+  font-size: 1.1rem;
+  color: #6cabdd;
+  letter-spacing: 0.04em;
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+.love-list ul {
+  list-style: disc;
+  padding-left: 1.5rem;
+  margin-top: 0.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.love-list ul li { color: #88b4cc; font-size: 0.88rem; }
+
+/* STYLE 10 — Legends grid div */
+.legends-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.legend-card {
+  background-color: #f0f7ff;
+  border: 2px solid #6cabdd;
+  border-radius: 10px;
+  padding: 1.5rem;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.legend-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 28px rgba(108,171,221,0.25);
+}
+
+.legend-card.gold {
+  border-color: #1c2f4a;
+  background-color: #eef3fa;
+}
+
+.legend-num {
+  font-family: 'Impact', 'Arial Black', sans-serif;
+  font-size: 3rem;
+  color: #6cabdd;
+  line-height: 1;
+  margin-bottom: 0.25rem;
+}
+
+.legend-card.gold .legend-num { color: #1c2f4a; }
+
+.legend-name {
+  font-family: 'Impact', 'Arial Black', sans-serif;
+  font-size: 1.5rem;
+  color: #1c2f4a;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.2rem;
+}
+
+.legend-country {
+  font-size: 0.78rem;
+  color: #6cabdd;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  font-weight: bold;
+}
+
+.legend-card p { font-size: 0.88rem; color: #556677; margin-bottom: 0.9rem; }
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.badges span {
+  background-color: #1c2f4a;
+  color: #6cabdd;
+  font-size: 0.68rem;
+  padding: 3px 10px;
+  border-radius: 3px;
+  letter-spacing: 0.06em;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.legend-card.gold .badges span {
+  background-color: #6cabdd;
+  color: #ffffff;
+}
+
+/* Timeline */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.2rem;
+}
+
+.tl-row { display: flex; align-items: flex-start; gap: 1rem; }
+
+.tl-yr {
+  font-family: 'Impact', 'Arial Black', sans-serif;
+  font-size: 1rem;
+  color: #6cabdd;
+  width: 52px;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.tl-txt { font-size: 0.88rem; color: #a8c8e0; }
+
+.intro { font-size: 0.95rem; color: #556677; margin-bottom: 1.5rem; }
+.intro.light-p { color: #b8d4e8; }
+
+/* Video div */
+.video-wrap {
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 4px solid #6cabdd;
+  max-width: 800px;
+  margin: 0 auto;
+  box-shadow: 0 6px 24px rgba(108,171,221,0.3);
+}
+
+.video-wrap iframe {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  border: none;
+}
+
+/* Tableau div */
+.tableau-wrap {
+  background-color: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 3px solid #6cabdd;
+  min-height: 400px;
+  margin-bottom: 0.75rem;
+}
+
+.note {
+  font-size: 0.75rem;
+  color: #88aac0;
+  font-style: italic;
+}
+
+/* CTA */
+.cta-btn {
+  display: inline-block;
+  background-color: #1c2f4a;
+  color: #ffffff;
+  text-decoration: none;
+  font-family: 'Impact', 'Arial Black', sans-serif;
+  font-size: 1.2rem;
+  letter-spacing: 0.1em;
+  padding: 0.75rem 2.2rem;
+  border-radius: 6px;
+  border: 3px solid #1c2f4a;
+  transition: background-color 0.2s, color 0.2s;
+  margin-top: 0.5rem;
+}
+
+.cta-btn:hover { background-color: #ffffff; color: #1c2f4a; }
+
+.section.cta h2 { color: #1c2f4a; }
+.section.cta .intro { color: #1c2f4a; }
+
+/* Back to top */
+.back-top {
+  background-color: #1c2f4a;
+  text-align: center;
+  padding: 0.9rem;
+  border-top: 4px solid #6cabdd;
+}
+
+.back-top a {
+  color: #6cabdd;
+  font-size: 0.82rem;
+  text-decoration: none;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.back-top a:hover { color: #ffffff; }
+
+/* Footer */
+footer {
+  background-color: #1c2f4a;
+  text-align: center;
+  padding: 1.5rem;
+  font-size: 0.82rem;
+  color: #4a7090;
+  border-top: 1px solid #2a3f5a;
+}
+
+footer a { color: #6cabdd; text-decoration: none; }
+footer a:hover { color: #ffffff; }
+
+/* Responsive */
+@media (max-width: 640px) {
+  .two-col, .two-col.reverse { flex-direction: column; }
+  .ticker { justify-content: center; }
+}
